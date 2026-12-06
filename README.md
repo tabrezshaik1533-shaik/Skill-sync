@@ -63,3 +63,5 @@ The repository includes `render.yaml`, `Procfile`, and `runtime.txt` for a Rende
 5. Confirm `https://<your-host>/health/` returns `ok`, then register an account and analyze a real resume.
 
 Free Render disks are ephemeral. The blueprint stores accounts and analyses in Postgres so they survive a restart.
+
+Author : Shaik Tabrez Btech-AIML
