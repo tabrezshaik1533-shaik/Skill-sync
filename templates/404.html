@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap narrow page">
+    <p class="eyebrow">404</p>
+    <h1>That page is not here.</h1>
+    <p>The link may be outdated, or the analysis may belong to another account.</p>
+    <a class="btn btn-primary" href="{% url 'home' %}">Back to SkillSync</a>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ analysis.job_title|default:"Analysis" }} — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap page">
+    <p class="eyebrow">Result</p>
+    <div class="page-head">
+        <div>
+            <h1>{{ analysis.job_title|default:"Untitled role" }}</h1>
+            <p class="meta">{{ analysis.created_at|date:"N j, Y, P" }} · {{ analysis.original_filename }}</p>
+        </div>
+        <a class="btn btn-secondary" href="{% url 'analyze' %}">Analyze another</a>
+    </div>
+
+    <div class="score-grid">
+        <article class="score-card score-card-main">
+            <span>Overall</span>
+            <strong>{{ analysis.overall_score }}%</strong>
+            <div class="meter" aria-hidden="true"><span style="width: {{ analysis.overall_score }}%"></span></div>
+            <p>
+                {% if analysis.skill_score is None %}
+                    No catalog skills were found in the job description, so overall equals text similarity.
+                {% else %}
+                    70% skill coverage and 30% text similarity.
+                {% endif %}
+            </p>
+        </article>
+        <article class="score-card">
+            <span>Skill coverage</span>
+            <strong>{% if analysis.skill_score is None %}—{% else %}{{ analysis.skill_score }}%{% endif %}</strong>
+            <p>Catalog skills in the job description that also appear in the resume.</p>
+        </article>
+        <article class="score-card">
+            <span>Text similarity</span>
+            <strong>{{ analysis.semantic_score }}%</strong>
+            <p>TF-IDF cosine similarity between the two documents.</p>
+        </article>
+    </div>
+
+    <div class="split">
+        <section>
+            <h2>Matched skills</h2>
+            {% if analysis.required_skills %}
+                {% if analysis.matched_skills %}
+                    <ul class="chip-row">
+                        {% for skill in analysis.matched_skills %}
+                            <li class="chip chip-ok">{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No matching skills found.</p>
+                {% endif %}
+            {% else %}
+                <p>No recognized technical skills were found in the job description.</p>
+            {% endif %}
+        </section>
+        <section>
+            <h2>Missing skills</h2>
+            {% if analysis.required_skills %}
+                {% if analysis.missing_skills %}
+                    <ul class="chip-row">
+                        {% for skill in analysis.missing_skills %}
+                            <li class="chip chip-miss">{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No missing skills.</p>
+                {% endif %}
+            {% else %}
+                <p>Add specific tools to the job description to produce a gap list.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    {% if analysis.extra_skills %}
+        <section class="block">
+            <h2>Other skills found on the resume</h2>
+            <ul class="chip-row">
+                {% for skill in analysis.extra_skills %}
+                    <li class="chip">{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    <section class="block coaching">
+        <h2>{% if analysis.ai_available %}Coaching{% else %}Skill-gap note{% endif %}</h2>
+        {% if not analysis.ai_available %}
+            <p class="meta">Gemini coaching was unavailable, so this note is based on the skill comparison.</p>
+        {% endif %}
+        <div class="prose">{{ analysis.suggestions }}</div>
+    </section>
+
+    <details class="excerpt">
+        <summary>Resume text used for this analysis</summary>
+        <pre>{{ analysis.resume_text }}</pre>
+    </details>
+
+    <p class="form-note"><a href="{% url 'delete_analysis' analysis.pk %}">Delete this analysis</a></p>
+</section>
+{% endblock %}

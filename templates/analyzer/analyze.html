@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Analyze a resume — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap narrow page">
+    <p class="eyebrow">Analyzer</p>
+    <h1>Compare a resume with a role</h1>
+    <p>{{ used_today }} of {{ daily_limit }} analyses used today. The resume text is saved on your account with the result.</p>
+    <form method="post" enctype="multipart/form-data" class="stack-form analyze-form" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}<p class="error">{{ error }}</p>{% endfor %}
+        {% endif %}
+        {% for field in form %}
+            {% include "partials/field.html" %}
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Analyze resume</button>
+    </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/analyze.js' %}"></script>
+{% endblock %}

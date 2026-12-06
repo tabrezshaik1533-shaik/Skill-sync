@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap page">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1>Hello, {{ user.first_name|default:user.username }}</h1>
+            <p>{{ used_today }} of {{ daily_limit }} analyses used today.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'analyze' %}">New analysis</a>
+    </div>
+
+    <div class="stat-row">
+        <article class="stat">
+            <span>Saved analyses</span>
+            <strong>{{ analysis_count }}</strong>
+        </article>
+        <article class="stat">
+            <span>Average overall score</span>
+            <strong>{% if average_score is None %}—{% else %}{{ average_score }}%{% endif %}</strong>
+        </article>
+    </div>
+
+    {% if page_obj.object_list %}
+        <div class="history">
+            {% for analysis in page_obj %}
+                <article class="history-card">
+                    <div>
+                        <h2>{{ analysis.job_title|default:"Untitled role" }}</h2>
+                        <p class="meta">{{ analysis.created_at|date:"N j, Y, P" }} · {{ analysis.original_filename }}</p>
+                    </div>
+                    <p class="score-pill">{{ analysis.overall_score }}%</p>
+                    <a class="btn btn-secondary" href="{% url 'result' analysis.pk %}">View</a>
+                </article>
+            {% endfor %}
+        </div>
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="pager" aria-label="Analyses pages">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty">
+            <h2>No analyses yet</h2>
+            <p>Upload a resume and a job description to save your first comparison.</p>
+            <a class="btn btn-primary" href="{% url 'analyze' %}">Analyze a resume</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

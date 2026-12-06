@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delete account — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap narrow page">
+    <p class="eyebrow">Account</p>
+    <h1>Delete your account</h1>
+    <p>This permanently removes your profile and every saved analysis. Enter your password to confirm.</p>
+    <form method="post" class="stack-form" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            {% include "partials/field.html" %}
+        {% endfor %}
+        <button class="btn btn-danger" type="submit">Delete account</button>
+    </form>
+    <p class="form-note"><a href="{% url 'profile' %}">Keep my account</a></p>
+</section>
+{% endblock %}

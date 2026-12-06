@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}SkillSync — Resume and role comparison{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div>
+            <p class="eyebrow">Resume analysis</p>
+            <h1>See how a resume lines up with a role.</h1>
+            <p class="lede">Upload a PDF or DOCX, paste a job description, and SkillSync returns the skills you share, the skills that are missing, a text-similarity score, and coaching based on those two documents.</p>
+            <div class="hero-actions">
+                {% if user.is_authenticated %}
+                    <a class="btn btn-primary" href="{% url 'analyze' %}">Analyze a resume</a>
+                    <a class="btn btn-secondary" href="{% url 'dashboard' %}">Open dashboard</a>
+                {% else %}
+                    <a class="btn btn-primary" href="{% url 'register' %}">Create an account</a>
+                    <a class="btn btn-secondary" href="{% url 'login' %}">Log in</a>
+                {% endif %}
+            </div>
+        </div>
+        <aside class="preview" aria-label="Illustrative result layout">
+            <p class="preview-label">Illustrative layout, not a saved analysis</p>
+            <div class="preview-score">
+                <span>Overall</span>
+                <strong>78%</strong>
+            </div>
+            <p class="preview-caption">70% skill coverage · 30% text similarity</p>
+            <div class="chip-row">
+                <span class="chip chip-ok">Python</span>
+                <span class="chip chip-ok">Django</span>
+                <span class="chip chip-ok">SQL</span>
+                <span class="chip chip-miss">Kubernetes</span>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>How an analysis works</h2>
+        <ol class="steps">
+            <li>
+                <h3>Create an account</h3>
+                <p>Each analysis is stored on your account so you can compare roles later or delete the record.</p>
+            </li>
+            <li>
+                <h3>Upload the real documents</h3>
+                <p>PDF and DOCX resumes are read as text, including tables. Paste the job description you are targeting.</p>
+            </li>
+            <li>
+                <h3>Read the gap, then the coaching</h3>
+                <p>Matched and missing skills come from the catalog. Gemini writes the coaching only from that extracted text.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="wrap section">
+    <h2>What you get back</h2>
+    <div class="feature-grid">
+        <article>
+            <h3>Skill coverage</h3>
+            <p>The share of catalog skills in the job description that also appear in the resume. Java does not match JavaScript.</p>
+        </article>
+        <article>
+            <h3>Text similarity</h3>
+            <p>A TF-IDF cosine score for wording overlap, which still runs when the job description uses tools outside the catalog.</p>
+        </article>
+        <article>
+            <h3>Coaching</h3>
+            <p>Strengths, gaps, resume edits, skills to learn, and project ideas. If Gemini is unavailable, you still get the skill-gap note.</p>
+        </article>
+        <article>
+            <h3>History</h3>
+            <p>Saved analyses stay on your dashboard. You can delete one analysis or delete the whole account.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

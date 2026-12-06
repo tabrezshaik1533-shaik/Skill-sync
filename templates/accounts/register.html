@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Create account — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap narrow page">
+    <p class="eyebrow">Account</p>
+    <h1>Create your SkillSync account</h1>
+    <p>You need an account so analyses stay private to you.</p>
+    <form method="post" class="stack-form" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}<p class="error">{{ error }}</p>{% endfor %}
+        {% endif %}
+        {% for field in form %}
+            {% include "partials/field.html" %}
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Create account</button>
+    </form>
+    <p class="form-note">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}

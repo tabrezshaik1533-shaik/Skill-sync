@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Log in — SkillSync{% endblock %}
+{% block content %}
+<section class="wrap narrow page">
+    <p class="eyebrow">Account</p>
+    <h1>Log in</h1>
+    <form method="post" class="stack-form" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}<p class="error">{{ error }}</p>{% endfor %}
+        {% endif %}
+        {% for field in form %}
+            {% include "partials/field.html" %}
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+    <p class="form-note">
+        New here? <a href="{% url 'register' %}">Create an account</a>
+        {% if password_reset_enabled %}
+            · <a href="{% url 'password_reset' %}">Forgot password</a>
+        {% endif %}
+    </p>
+</section>
+{% endblock %}
