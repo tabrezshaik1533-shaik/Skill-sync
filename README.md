@@ -1,11 +1,11 @@
-# SkillSync
+SkillSync
 
 SkillSync compares a resume with a job description. It extracts text from PDF and DOCX files, scores catalog skill coverage, computes TF-IDF cosine similarity, and asks Gemini for coaching when an API key is configured. Each signed-in user can revisit or delete their analyses.
 
 ## Local setup
 
 From this folder, with Python 3.12 or newer:
-
+# 
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
